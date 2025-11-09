@@ -1,0 +1,250 @@
+/* --- Global Styles --- */
+body {
+  margin: 0;
+  /* ใช้ฟอนต์ Noto Sans Thai ที่คุณโหลดมาเป็นหลัก */
+  font-family: "Noto Sans Thai", system-ui, sans-serif;
+  /* ใช้ Dark Mode Theme ที่เป็นที่นิยมในเว็บการเงิน/เทคโนโลยี 
+    สีพื้นหลัง: #111827 (Dark Blue-Gray)
+  */
+  background-color: #111827;
+  /* สีตัวอักษรหลัก: #d1d5db (Light Gray) */
+  color: #d1d5db;
+  line-height: 1.6; /* เพิ่มความสูงระหว่างบรรทัดให้อ่านง่ายขึ้น */
+}
+
+/* --- Header --- */
+header {
+  text-align: center;
+  /* เพิ่ม padding แนวตั้งให้โปร่งขึ้น */
+  padding: 40px 16px 20px 16px;
+  /* เพิ่มเส้นขอบล่างบางๆ เพื่อแบ่งสัดส่วน */
+  border-bottom: 1px solid #374151; /* Darker Gray Border */
+}
+
+header h1 {
+  margin: 0 0 8px 0;
+  font-size: 2rem; /* 32px */
+  font-weight: 600;
+  color: #ffffff; /* สีขาวสำหรับหัวข้อหลัก */
+}
+
+header p {
+  margin: 0;
+  /* สีเทาที่อ่อนลงมาสำหรับคำอธิบาย */
+  color: #9ca3af;
+  font-size: 1rem; /* 16px */
+}
+
+/* --- Main Content (Grid of Companies) --- */
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px; /* เพิ่มช่องว่างระหว่างการ์ด */
+  padding: 32px 16px; /* เพิ่ม padding รอบนอก */
+  /* จำกัดความกว้างสูงสุดของเนื้อหาให้อยู่ตรงกลางจอ */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Company Card --- */
+article {
+  /*
+    ใช้ background-color แทน border
+    สีพื้นหลังการ์ด: #1f2937 (Lighter Dark Blue-Gray)
+  */
+  background-color: #1f2937;
+  border-radius: 12px; /* เพิ่มความโค้งมน */
+  padding: 24px;
+  text-align: center;
+  max-width: 250px;
+  /* ใช้ box-shadow เพื่อให้การ์ดดูลอยตัว มีมิติ
+  */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  /* เพิ่ม transition สำหรับ hover effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  /*
+    ใช้ Flexbox เพื่อจัดเรียงเนื้อหาในการ์ด
+    และช่วยให้ปุ่ม "รายละเอียด" อยู่ด้านล่างสุดเสมอ
+  */
+  display: flex;
+  flex-direction: column;
+}
+
+article:hover {
+  /* เพิ่ม animation ตอน hover ให้การ์ดลอยขึ้นเล็กน้อย */
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+article img {
+  width: 100px; /* ปรับขนาดโลโก้ให้พอดี */
+  height: 100px;
+  object-fit: contain;
+  margin: 0 auto 12px auto; /* จัดกลางและเพิ่ม margin ด้านล่าง */
+  /* ปรับโลโก้ให้เป็นวงกลม และมีพื้นหลัง
+    ซึ่งจะดู professional กว่าการแสดงภาพสี่เหลี่ยมตรงๆ
+  */
+  border-radius: 50%;
+  background-color: #374151;
+  padding: 10px;
+}
+
+article h2 {
+  margin: 12px 0 8px;
+  font-size: 1.25rem; /* 20px */
+  font-weight: 600;
+  color: #ffffff;
+}
+
+article p {
+  margin: 0 0 16px;
+  color: #d1d5db;
+  font-size: 0.875rem; /* 14px */
+  /* ใช้ flex-grow: 1 เพื่อดันให้ <p> ขยายตัว
+    ซึ่งจะดันปุ่ม (button) ให้อยู่ล่างสุดของการ์ด
+  */
+  flex-grow: 1;
+}
+
+article button.open-btn {
+  border: none;
+  /* เปลี่ยนปุ่มเป็นสีหลัก (Accent Color)
+    สีปุ่ม: #3b82f6 (Bright Blue)
+  */
+  background-color: #3b82f6;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  /* ต้องระบุ font-family อีกครั้ง เพราะ button ไม่ได้รับค่าสืบทอดมาทั้งหมด */
+  font-family: "Noto Sans Thai", system-ui, sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+article button.open-btn:hover {
+  background-color: #2563eb; /* สีเข้มขึ้นเมื่อ hover */
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  color: #9ca3af; /* สีเทาอ่อน */
+  font-size: 0.875rem; /* 14px */
+  padding: 32px 16px;
+  border-top: 1px solid #374151; /* เส้นขอบบน */
+  margin-top: 20px;
+}
+
+/* --- Overlay (Modal) --- */
+#overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /*
+    สีพื้นหลัง overlay ที่เข้มขึ้น
+    และใช้ backdrop-filter (ถ้า browser รองรับ)
+    เพื่อให้พื้นหลังเบลอ ดูทันสมัย
+  */
+  background-color: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.overlay-box {
+  background-color: #1f2937; /* สีเดียวกับการ์ด */
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 32px; /* เพิ่ม padding ให้โปร่ง */
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  /* เพิ่ม animation ตอนเปิด */
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Keyframe animation สำหรับ Modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.overlay-box img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 16px;
+  /* ทำให้โลโก้ใน modal เหมือนกับการ์ด */
+  border-radius: 50%;
+  background-color: #374151;
+  padding: 10px;
+}
+
+/* กำหนดสไตล์ให้ h2 และ p ภายใน overlay-box
+  (เดิมทีใช้สไตล์จาก article) 
+*/
+.overlay-box h2 {
+  color: #ffffff;
+  font-size: 1.5rem; /* 24px */
+  margin: 16px 0 8px;
+}
+
+.overlay-box p {
+  color: #d1d5db;
+  font-size: 1rem; /* 16px */
+  margin-bottom: 24px;
+}
+
+.overlay-box a,
+.overlay-box button {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 8px;
+  font-weight: 500;
+  font-family: "Noto Sans Thai", system-ui, sans-serif;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* ปุ่ม "ดูกราฟ" (Link) */
+.overlay-box a {
+  background-color: #3b82f6; /* สีน้ำเงิน */
+  color: #ffffff;
+}
+
+/* ปุ่ม "ปิด" (Button) */
+.overlay-box button {
+  background-color: #4b5563; /* สีเทา */
+  color: #ffffff;
+}
+
+.overlay-box a:hover {
+  background-color: #2563eb;
+  transform: scale(1.03); /* ขยายเล็กน้อย */
+}
+
+.overlay-box button:hover {
+  background-color: #6b7280;
+  transform: scale(1.03);
+}
+
+/* --- Utility --- */
+body.modal-open {
+  overflow: hidden; /* ป้องกันการเลื่อนหน้าจอเมื่อ Modal เปิด */
+}
